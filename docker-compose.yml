@@ -23,6 +23,7 @@ services:
       timeout: 10s
 
   airflow-webserver:
+    user: "${AIRFLOW_UID:-50000}"
     build:
       context: .
       dockerfile: Dockerfile
@@ -44,8 +45,8 @@ services:
     volumes:
       - ./entrypoint.sh:/opt/airflow/entrypoint.sh
       - ./dags:/opt/airflow/dags
-      - /media/inglorious/ds/logs/airflow:/opt/airflow/logs
-      - /media/inglorious/ds/logs/plugins:/opt/airflow/plugins
+      - ./logs:/opt/airflow/logs
+      - ./plugins:/opt/airflow/plugins
     networks:
       - c8_crons
     entrypoint: /opt/airflow/entrypoint.sh
@@ -58,6 +59,7 @@ services:
       timeout: 10s
 
   airflow-scheduler:
+    user: "${AIRFLOW_UID:-50000}"
     image: apache/airflow:2.7.3-python3.10
     container_name: airflow-scheduler
     restart: always
@@ -74,8 +76,8 @@ services:
     volumes:
       - ./entrypoint.sh:/opt/airflow/entrypoint.sh
       - ./dags:/opt/airflow/dags
-      - /media/inglorious/ds/logs/airflow:/opt/airflow/logs
-      - /media/inglorious/ds/logs/plugins:/opt/airflow/plugins
+      - ./logs:/opt/airflow/logs
+      - ./plugins:/opt/airflow/plugins
     networks:
       - c8_crons
     entrypoint: /opt/airflow/entrypoint.sh
